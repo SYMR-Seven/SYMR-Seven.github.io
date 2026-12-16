@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>SYMR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Kaushan+Script&family=Syne:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060405;--wine:#8a0d16;--red:#a61a18;--hot:#e0242b;--ink:#f4eae7;--mute:#b79a98;--line:#3a1114;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(6,4,5,.3),rgba(6,4,5,.55)),url(bg.jpg) center/cover no-repeat}
+h1,h2,h3{font-family:"Syne",system-ui,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+
+#bar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:90vw}
+#bar span{font-size:.8rem;color:var(--mute);background:rgba(6,4,5,.7);padding:6px 10px;border-radius:999px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{background:var(--wine);border:0;border-radius:999px;padding:8px 14px;font-size:.85rem}
+.pill:hover{background:var(--hot)}
+
+.hero{position:relative;height:62vh;min-height:340px;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.hero img{mix-blend-mode:screen;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);animation:rise 1.6s ease-out both}
+@keyframes rise{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.brand{font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:clamp(2.6rem,9vw,4rem);letter-spacing:.22em;margin:0;line-height:1.1}
+.mysite{font-family:"Kaushan Script","Brush Script MT",cursive;font-size:clamp(3.2rem,13vw,6rem);line-height:1.1;margin:0 0 34px;display:flex;flex-wrap:wrap}
+.mysite span{display:inline-block;min-width:.25em;background:linear-gradient(180deg,#ff6a60 0%,#d3141c 45%,#6e070d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #4a0509) drop-shadow(0 0 16px rgba(224,36,43,.55));animation:wave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+@keyframes wave{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+main{max-width:1000px;margin:0 auto;padding:0 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px}
+.folder{position:relative;text-align:left;background:linear-gradient(160deg,var(--red),var(--wine));border:0;border-radius:4px 16px 16px 16px;padding:46px 16px 18px;min-height:120px;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(138,13,22,.25)}
+.folder::before{content:"";position:absolute;left:0;top:-14px;width:46%;height:16px;background:var(--red);border-radius:10px 10px 0 0}
+.folder:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(224,36,43,.35)}
+.folder h3{font-family:"Cinzel",Georgia,serif;font-size:1.05rem;font-weight:800;line-height:1.25;letter-spacing:.03em}
+
+.view{display:none;max-width:1000px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 60px}
+.view.on{display:block}
+.top{display:flex;align-items:center;gap:14px;margin:44px 0 24px;flex-wrap:wrap}
+.back{background:var(--wine);border:0;border-radius:999px;padding:10px 18px}
+.back:hover{background:var(--hot)}
+.top h2{font-family:"Cinzel",Georgia,serif;font-size:1.7rem;font-weight:800;letter-spacing:.04em}
+
+.add{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+input,select,textarea.f{background:#14090a;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;width:100%}
+.add input,.add select{flex:1;min-width:180px;width:auto}
+.ad{display:block;position:relative;margin:0 0 24px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#14090a;color:var(--ink);text-decoration:none}
+.ad img{display:block;width:100%;max-height:180px;object-fit:cover}
+.ad .cap{padding:10px 14px}
+.ad .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.75);font-size:.7rem;padding:2px 8px;border-radius:999px}
+#adBot{margin-top:30px}
+.btn,.save{background:var(--hot);border:0;border-radius:12px;padding:12px 20px;font-weight:500}
+.btn:hover,.save:hover{background:#ff3a40}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.items li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#14090a;border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.items small{display:block;color:var(--mute);margin-top:4px}
+.lnk{background:none;border:0;color:var(--mute);padding:4px 8px;white-space:nowrap}
+.lnk:hover{color:var(--hot)}
+.empty{color:var(--mute);padding:26px 0}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs .pill.on{background:var(--hot)}
+
+.card{position:relative;background:var(--wine);border-radius:26px;padding:20px 20px 16px;aspect-ratio:1/1.02;display:flex;flex-direction:column;max-width:420px;width:100%}
+.card .pad{flex:1;background:var(--red);border-radius:22px;padding:14px;display:flex;min-height:0}
+.card textarea,.card .txt{flex:1;width:100%;resize:none;background:none;border:0;color:#fff;font:inherit;font-size:1.05rem;line-height:1.5;overflow:auto;white-space:pre-wrap}
+.card textarea::placeholder{color:#e9a9a6}
+.card .foot{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:34px}
+.card .q{font:800 2rem/1 "Syne",serif;margin-top:-8px}
+.card .spark{width:26px;height:26px;flex:none}
+.card .ttl{flex:1;background:none;border:0;color:#fff;font:inherit;min-width:0;padding:4px 0}
+.card input.ttl::placeholder{color:#e9a9a6}
+.card .dot{position:absolute;right:18px;top:18px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--wine);font-size:1.5rem}
+.card.mini{cursor:pointer;max-width:none;aspect-ratio:auto;min-height:190px;padding:14px;border-radius:20px}
+.card.mini .pad{border-radius:16px}
+.card.mini .txt{font-size:.95rem;max-height:140px}
+.editor{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:30px}
+.hint{color:var(--mute);font-size:.9rem;max-width:300px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+
+.contact{margin-top:56px;background:rgba(20,9,10,.85);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:560px}
+.contact h2{font-family:"Cinzel",Georgia,serif;font-size:1.4rem;margin-bottom:8px}
+.contact p{color:var(--mute);margin:0 0 16px}
+.contact a{color:#ff6a60}
+.contact form{display:grid;gap:10px}
+.contact textarea{min-height:110px;resize:vertical}
+
+#auth,#qrm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px}
+#auth.on,#qrm.on{display:flex}
+#auth .box{background:#14090a;border:1px solid var(--line);border-radius:20px;padding:24px;width:100%;max-width:360px;display:grid;gap:10px}
+#auth h2{font-family:"Cinzel",Georgia,serif}
+.inkhero{width:100%;max-width:440px;aspect-ratio:1/1.1;margin:0 auto 28px;background:url(tattoo-hero.jpg) 50% 100%/cover no-repeat;filter:invert(1);mix-blend-mode:screen}
+.gal{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-bottom:20px}
+.gal figure{margin:0;max-width:100%}
+.gal img{display:block;max-width:100%;height:auto;border-radius:10px}
+.gal figcaption{font-size:.85rem;color:var(--mute);padding-top:4px}
+.foot2{margin-top:50px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--mute);gap:12px}
+.qrb{width:84px;height:84px;padding:7px;background:#fff;border:3px solid var(--hot);border-radius:16px;display:grid;place-items:center;transform:rotate(-4deg);transition:transform .2s;box-shadow:0 0 18px rgba(224,36,43,.4)}
+.qrb:hover{transform:rotate(0) scale(1.06)}
+.qrb img{width:100%;height:100%;object-fit:contain}
+.qrb b{color:#555}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--wine);padding:10px 18px;border-radius:999px;z-index:60;display:none;max-width:90vw}
+.warn{background:#3a1114;border-radius:12px;padding:12px 14px;margin:0 0 24px;display:none}
+@media (prefers-reduced-motion:reduce){.hero img,.mysite span{animation:none}.folder{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section id="home">
+  <div class="hero"><img src="signature.jpeg" alt="SYMR imza"></div>
+  <main>
+    <h1 class="brand">SYMR</h1>
+    <p class="mysite" id="ms" aria-label="My site"></p>
+    <p class="warn" id="warn">Verilənlər bazası hələ qoşulmayıb. index.html faylının yuxarısındakı SB_URL və SB_KEY dəyərlərini doldur.</p>
+    <div id="adTop"></div>
+    <div class="grid" id="folders"></div>
+    <div id="adBot"></div>
+    <section class="contact">
+      <h2>Mənimlə əlaqə</h2>
+      <p>Yazmaq istəyirsənsə: <a id="mail" href="#"></a>. Ya da mesajı buradan göndər.</p>
+      <form id="cf">
+        <input id="cn" placeholder="Adın" maxlength="80">
+        <input id="ce" type="email" placeholder="E-poçtun (cavab verim deyə)" maxlength="120">
+        <textarea class="f" id="cm" placeholder="Mesajın" maxlength="2000" required></textarea>
+        <button class="btn" type="submit">Göndər</button>
+      </form>
+    </section>
+    <footer class="foot2"><span>© SYMR</span><button class="qrb" id="qrb" aria-label="QR kodu böyüt"><b id="qrph">QR</b><img id="qri" src="qr.jpg" alt="QR kod" hidden></button></footer>
+  </main>
+</section>
+
+<section id="folder" class="view"></section>
+
+<div id="auth"><div class="box">
+  <h2>Daxil ol</h2>
+  <input id="ae" type="email" placeholder="E-poçt" autocomplete="email">
+  <input id="ap" type="password" placeholder="Şifrə (ən az 6 simvol)" autocomplete="current-password">
+  <button class="btn" id="li">Daxil ol</button>
+  <button class="pill" id="su">Qeydiyyatdan keç</button>
+  <button class="lnk" id="ax">Bağla</button>
+</div></div>
+<div id="qrm"><div style="text-align:center;display:grid;gap:12px;justify-items:center"><img id="qrbig" alt="QR kod" style="background:#fff;padding:14px;border-radius:18px;width:min(80vw,320px);height:auto"><button class="pill" id="qx2">Bağla</button></div></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+/* ===== BU 3 DƏYƏRİ DOLDUR ===== */
+var SB_URL="https://pvnapixxxdntjdtgmcud.supabase.co";
+var SB_KEY="sb_publishable_r1mlIVR8GGKAn1DZRh4Bzg_MtN0pHxl";
+var OWNER_EMAIL="seymurshamkhaloff@gmail.com";
+/* ============================== */
+
+var TATTOO="Tattoo Designed";
+var FOLDERS=["My photos","The Book","My Mp3 List","My Social Networks","Tech","Notes","Journal","Elite","Tattoo Designed","My.F.Movies","Tv Series","The World Of intelligence","My logos"];
+var SPARK='<svg class="spark" viewBox="0 0 24 24" fill="#fff"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var tt;function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},3500)}
+var ok=SB_URL.indexOf("PASTE")<0;
+var sb=ok?supabase.createClient(SB_URL,SB_KEY):null;
+var me=null,admin=false;
+var home=$("home"),view=$("folder");
+
+$("mail").textContent=OWNER_EMAIL;$("mail").href="mailto:"+OWNER_EMAIL;
+if(!ok)$("warn").style.display="block";
+
+async function refresh(){
+  me=null;admin=false;
+  if(sb){
+    var r=await sb.auth.getSession();me=r.data.session?r.data.session.user:null;
+    if(me){var p=await sb.from("profiles").select("is_admin").eq("id",me.id).maybeSingle();admin=!!(p.data&&p.data.is_admin)}
+  }
+  bar();
+}
+function bar(){
+  var h="";
+  if(me){h+='<span>'+esc(me.email)+(admin?' (admin)':'')+'</span>';if(admin)h+='<button class="pill" id="bAd">Admin panel</button>';h+='<button class="pill" id="bOut">Çıx</button>'}
+  else if(ok)h='<button class="pill" id="bIn">Daxil ol</button>';
+  $("bar").innerHTML=h;
+  if($("bIn"))$("bIn").onclick=function(){$("auth").classList.add("on")};
+  if($("bOut"))$("bOut").onclick=async function(){await sb.auth.signOut();await refresh();goHome()};
+  if($("bAd"))$("bAd").onclick=adminView;
+}
+$("ax").onclick=function(){$("auth").classList.remove("on")};
+async function doAuth(up){
+  if(!sb)return toast("Baza qoşulmayıb");
+  var e=$("ae").value.trim(),p=$("ap").value;
+  if(!e||p.length<6)return toast("E-poçt və ən az 6 simvollu şifrə yaz");
+  var r=up?await sb.auth.signUp({email:e,password:p}):await sb.auth.signInWithPassword({email:e,password:p});
+  if(r.error)return toast(r.error.message);
+  if(up&&!r.data.session){toast("Təsdiq məktubu e-poçtuna göndərildi. Linkə bas, sonra daxil ol.");return}
+  $("auth").classList.remove("on");await refresh();toast("Daxil oldun");goHome();
+}
+$("li").onclick=function(){doAuth(false)};$("su").onclick=function(){doAuth(true)};
+sb&&sb.auth.onAuthStateChange(function(){refresh()});
+
+var ads=[];
+function safe(u){return /^https?:\/\//i.test(u||"")?u:"#"}
+function adHtml(a){return '<a class="ad" href="'+esc(safe(a.link_url))+'" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">Reklam</span>'+(a.image_url?'<img src="'+esc(safe(a.image_url))+'" alt="'+esc(a.title)+'">':'')+'<div class="cap">'+esc(a.title)+'</div></a>'}
+function adsFor(pl){return ads.filter(function(a){return a.placement===pl}).map(adHtml).join("")}
+function drawAds(){$("adTop").innerHTML=adsFor("top");$("adBot").innerHTML=adsFor("bottom")}
+async function loadAds(){if(!sb)return;var r=await sb.from("ads").select("id,title,image_url,link_url,placement,active").eq("active",true).order("created_at",{ascending:false});ads=r.data||[];drawAds()}
+function goHome(){view.className="view";home.style.display="";window.scrollTo(0,0)}
+function head(n){return '<div class="top"><button class="back" id="back">← Geri</button><h2>'+esc(n)+'</h2></div>'}
+function show(){home.style.display="none";view.className="view on";window.scrollTo(0,0)}
+function back(){$("back").onclick=goHome}
+
+$("folders").innerHTML=FOLDERS.map(function(n,i){return '<button class="folder" data-i="'+i+'"><h3>'+esc(n)+'</h3></button>'}).join("");
+$("folders").onclick=function(e){var b=e.target.closest(".folder");if(!b)return;var n=FOLDERS[b.dataset.i];show();n==="Notes"?notesView(n):folderView(n)};
+
+async function folderView(n){
+  view.innerHTML=head(n)+'<p class="empty">Yüklənir...</p>';back();
+  var rows=[];
+  if(sb){var r=await sb.from("items").select("id,title,body,image_url").eq("folder",n).order("created_at",{ascending:false});if(r.error)toast(r.error.message);rows=r.data||[]}
+  var tx=rows.filter(function(x){return !x.image_url}),im=rows.filter(function(x){return x.image_url});
+  view.innerHTML=head(n)+(n===TATTOO?'<div class="inkhero" role="img" aria-label="INK"></div>':'')+adsFor("folder")+
+   (admin?'<div class="add"><input id="it" placeholder="Başlıq (istəyə bağlı)" maxlength="120"><input id="ib" placeholder="Mətn (istəyə bağlı)" maxlength="1000"><input id="if" type="file" accept="image/*"><button class="btn" id="ad">Əlavə et</button></div>':'')+
+   (im.length?'<div class="gal">'+im.map(function(x){return '<figure><img src="'+esc(safe(x.image_url))+'" alt="'+esc(x.title)+'" loading="lazy">'+(x.title?'<figcaption>'+esc(x.title)+'</figcaption>':'')+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</figure>'}).join("")+'</div>':'')+
+   (tx.length?'<ul class="items">'+tx.map(function(x){return '<li><div><b>'+esc(x.title)+'</b>'+(x.body?'<small>'+esc(x.body)+'</small>':'')+'</div>'+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</li>'}).join("")+'</ul>':'')+
+   (rows.length?'':'<p class="empty">'+(admin?'Bu qovluq boşdur. Yuxarıdan ilk elementi əlavə et.':'Bu qovluqda hələ heç nə yoxdur.')+'</p>');
+  back();
+  if(admin){
+    $("ad").onclick=async function(){
+      var t=$("it").value.trim(),b=$("ib").value.trim(),f=$("if").files[0],url=null;
+      if(!t&&!b&&!f)return toast("Başlıq, mətn və ya şəkil əlavə et");
+      if(f){
+        if(f.size>5*1024*1024)return toast("Şəkil 5 MB-dan böyükdür");
+        var ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"jpg";
+        var path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+        var up=await sb.storage.from("media").upload(path,f,{contentType:f.type});
+        if(up.error)return toast(up.error.message);
+        url=sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+      }
+      var q=await sb.from("items").insert({folder:n,title:t,body:b,image_url:url});
+      if(q.error)return toast(q.error.message);folderView(n)};
+    view.querySelectorAll("[data-d]").forEach(function(b){b.onclick=async function(){
+      var row=rows.filter(function(z){return String(z.id)===b.dataset.d})[0];
+      var r=await sb.from("items").delete().eq("id",b.dataset.d);if(r.error)return toast(r.error.message);
+      if(row&&row.image_url&&row.image_url.indexOf("/media/")>0){sb.storage.from("media").remove([row.image_url.split("/media/").pop()])}
+      folderView(n)}});
+  }
+}
+
+async function notesView(n){
+  if(!me){view.innerHTML=head(n)+'<p class="empty">Qeyd yazmaq üçün daxil olmalısan.</p><button class="btn" id="ni">Daxil ol</button>';back();$("ni").onclick=function(){$("auth").classList.add("on")};return}
+  view.innerHTML=head(n)+'<p class="empty">Yüklənir...</p>';back();
+  var r=await sb.from("notes").select("id,title,body").eq("user_id",me.id).order("created_at",{ascending:false});
+  var a=r.data||[],cur=null;
+  view.innerHTML=head(n)+'<div class="editor"><div class="card"><div class="dot">♪</div><div class="pad"><textarea id="nt" placeholder="Qeydini bura yaz..." maxlength="3000"></textarea></div><div class="foot"><span class="q">,,</span>'+SPARK+'<input class="ttl" id="tl" placeholder="Başlıq" maxlength="60"></div></div><div><button class="save" id="sv">Qeydi saxla</button><p class="hint" id="hn">Qeydlərini yalnız sən və admin görür.</p></div></div><div class="notes" id="nl"></div>';
+  back();
+  function list(){$("nl").innerHTML=a.length?a.map(function(x){return '<div class="card mini" data-e="'+x.id+'"><div class="pad"><div class="txt">'+esc(x.body)+'</div></div><div class="foot"><span class="q">,,</span>'+SPARK+'<span class="ttl">'+esc(x.title)+'</span><button class="lnk" data-x="'+x.id+'" style="color:#fff">Sil</button></div></div>'}).join(""):'<p class="empty">Hələ qeyd yoxdur.</p>'}
+  list();
+  $("sv").onclick=async function(){
+    var t=$("nt").value.trim();if(!t)return $("hn").textContent="Əvvəl qeydi yaz.";
+    var o={title:$("tl").value.trim(),body:t},q=cur?await sb.from("notes").update(o).eq("id",cur):await sb.from("notes").insert(o);
+    if(q.error)return toast(q.error.message);toast("Qeyd saxlanıldı");notesView(n)};
+  $("nl").onclick=async function(e){
+    var x=e.target.closest("[data-x]");
+    if(x){var d=await sb.from("notes").delete().eq("id",x.dataset.x);if(d.error)return toast(d.error.message);return notesView(n)}
+    var c=e.target.closest("[data-e]");
+    if(c){var f=a.filter(function(z){return String(z.id)===c.dataset.e})[0];cur=f.id;$("nt").value=f.body;$("tl").value=f.title||"";$("hn").textContent="Düzəliş üçün açıldı. Dəyişib saxla.";window.scrollTo(0,0)}};
+}
+
+function adminView(){
+  show();
+  view.innerHTML=head("Admin panel")+'<div class="tabs"><button class="pill on" data-t="u">İstifadəçilər</button><button class="pill" data-t="n">Bütün qeydlər</button><button class="pill" data-t="a">Reklamlar</button><button class="pill" data-t="m">Mesajlar</button></div><div id="pn"></div>';
+  back();
+  view.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){view.querySelectorAll("[data-t]").forEach(function(z){z.classList.remove("on")});b.classList.add("on");tab(b.dataset.t)}});
+  tab("u");
+}
+async function tab(t){
+  var p=$("pn");p.innerHTML='<p class="empty">Yüklənir...</p>';
+  if(t==="u"){
+    var r=await sb.from("profiles").select("id,email,is_admin,is_owner").order("email");if(r.error)return toast(r.error.message);
+    p.innerHTML='<ul class="items">'+(r.data||[]).map(function(u){return '<li><div><b>'+esc(u.email)+'</b><small>'+(u.is_owner?'Baş admin':u.is_admin?'Admin':'İstifadəçi')+'</small></div>'+(u.is_owner?'':'<button class="lnk" data-id="'+u.id+'" data-v="'+(!u.is_admin)+'">'+(u.is_admin?'Admini al':'Admin ver')+'</button>')+'</li>'}).join("")+'</ul>';
+    p.querySelectorAll("[data-id]").forEach(function(b){b.onclick=async function(){var q=await sb.from("profiles").update({is_admin:b.dataset.v==="true"}).eq("id",b.dataset.id);if(q.error)return toast(q.error.message);tab("u")}});
+  }else if(t==="a"){
+    var r4=await sb.from("ads").select("id,title,image_url,link_url,placement,active").order("created_at",{ascending:false});if(r4.error)return toast(r4.error.message);
+    var L={top:"Əsas səhifə, yuxarı",bottom:"Əsas səhifə, aşağı",folder:"Qovluqların içi"};
+    p.innerHTML='<div class="add"><input id="at" placeholder="Reklam başlığı" maxlength="100"><input id="ai" placeholder="Şəkil linki https://... (istəyə bağlı)" maxlength="500"><input id="al" placeholder="Keçid linki https://..." maxlength="500"><select id="apl"><option value="top">'+L.top+'</option><option value="bottom">'+L.bottom+'</option><option value="folder">'+L.folder+'</option></select><button class="btn" id="aa">Reklam əlavə et</button></div>'+
+     ((r4.data||[]).length?'<ul class="items">'+r4.data.map(function(a){return '<li><div><b>'+esc(a.title)+'</b><small>'+L[a.placement]+' · '+(a.active?'aktiv':'söndürülüb')+'</small><small>'+esc(a.link_url)+'</small></div><div><button class="lnk" data-tg="'+a.id+'" data-v="'+(!a.active)+'">'+(a.active?'Söndür':'Yandır')+'</button><button class="lnk" data-ad="'+a.id+'">Sil</button></div></li>'}).join("")+'</ul>':'<p class="empty">Hələ reklam yoxdur.</p>');
+    $("aa").onclick=async function(){var t=$("at").value.trim(),l=$("al").value.trim(),i=$("ai").value.trim();
+      if(!t)return toast("Başlıq yaz");if(!/^https?:\/\//i.test(l))return toast("Keçid linki https:// ilə başlamalıdır");if(i&&!/^https?:\/\//i.test(i))return toast("Şəkil linki https:// ilə başlamalıdır");
+      var q=await sb.from("ads").insert({title:t,link_url:l,image_url:i||null,placement:$("apl").value,active:true});if(q.error)return toast(q.error.message);toast("Reklam əlavə olundu");loadAds();tab("a")};
+    p.querySelectorAll("[data-tg]").forEach(function(b){b.onclick=async function(){var q=await sb.from("ads").update({active:b.dataset.v==="true"}).eq("id",b.dataset.tg);if(q.error)return toast(q.error.message);loadAds();tab("a")}});
+    p.querySelectorAll("[data-ad]").forEach(function(b){b.onclick=async function(){var q=await sb.from("ads").delete().eq("id",b.dataset.ad);if(q.error)return toast(q.error.message);loadAds();tab("a")}});
+  }else if(t==="n"){
+    var r2=await sb.from("notes").select("id,title,body,created_at,profiles(email)").order("created_at",{ascending:false});if(r2.error)return toast(r2.error.message);
+    p.innerHTML=(r2.data||[]).length?'<ul class="items">'+r2.data.map(function(x){return '<li><div><b>'+esc(x.title||"Başlıqsız")+'</b><small>'+esc(x.profiles?x.profiles.email:"")+'</small><div style="white-space:pre-wrap;margin-top:6px">'+esc(x.body)+'</div></div><button class="lnk" data-n="'+x.id+'">Sil</button></li>'}).join("")+'</ul>':'<p class="empty">Hələ qeyd yoxdur.</p>';
+    p.querySelectorAll("[data-n]").forEach(function(b){b.onclick=async function(){var q=await sb.from("notes").delete().eq("id",b.dataset.n);if(q.error)return toast(q.error.message);tab("n")}});
+  }else{
+    var r3=await sb.from("messages").select("id,name,email,body,created_at").order("created_at",{ascending:false});if(r3.error)return toast(r3.error.message);
+    p.innerHTML=(r3.data||[]).length?'<ul class="items">'+r3.data.map(function(m){return '<li><div><b>'+esc(m.name||"Adsız")+'</b><small>'+esc(m.email||"e-poçt yoxdur")+'</small><div style="white-space:pre-wrap;margin-top:6px">'+esc(m.body)+'</div></div><button class="lnk" data-m="'+m.id+'">Sil</button></li>'}).join("")+'</ul>':'<p class="empty">Hələ mesaj yoxdur.</p>';
+    p.querySelectorAll("[data-m]").forEach(function(b){b.onclick=async function(){var q=await sb.from("messages").delete().eq("id",b.dataset.m);if(q.error)return toast(q.error.message);tab("m")}});
+  }
+}
+
+$("cf").onsubmit=async function(e){
+  e.preventDefault();if(!sb)return toast("Baza qoşulmayıb");
+  var r=await sb.from("messages").insert({name:$("cn").value.trim(),email:$("ce").value.trim(),body:$("cm").value.trim()});
+  if(r.error)return toast(r.error.message);
+  $("cf").reset();toast("Mesaj göndərildi, təşəkkür edirəm");
+};
+
+$("ms").innerHTML="My site".split("").map(function(c,i){return '<span style="--i:'+i+'" aria-hidden="true">'+(c===" "?"&nbsp;":c)+'</span>'}).join("");
+$("qri").onload=function(){this.hidden=false;$("qrph").hidden=true};
+$("qrb").onclick=function(){var i=$("qri");if(!i.naturalWidth)return toast("QR kod hələ əlavə olunmayıb");$("qrbig").src=i.src;$("qrm").classList.add("on")};
+$("qx2").onclick=function(){$("qrm").classList.remove("on")};
+$("qrm").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+refresh();loadAds();
+</script>
+</body>
+</html>
