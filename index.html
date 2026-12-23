@@ -116,6 +116,7 @@ main,.view{max-width:1100px}
 .hero{padding-top:0}
 .sign{display:block;width:min(78%,340px);height:auto;margin:8px auto 30px 0;mix-blend-mode:screen}
 .duo{display:flex;justify-content:center;align-items:center;max-width:520px;margin:8px auto 34px}.duo img{width:52%;aspect-ratio:1;border:3px solid #f4eae7;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.6)}.duo img:first-child{transform:rotate(-6deg);margin-right:-2%}.duo img:last-child{transform:rotate(6deg) translateY(18px);margin-left:-2%}
+a.go{display:inline-block;color:#ff6a60;padding:4px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -166,8 +167,9 @@ var SB_KEY="sb_publishable_r1mlIVR8GGKAn1DZRh4Bzg_MtN0pHxl";
 var OWNER_EMAIL="seymurshamkhaloff@gmail.com";
 /* ============================== */
 
+function linkify(t){return esc(t).replace(/(^|\s)((?:https?:\/\/|www\.)[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|az|me|org|net|ru|io|tv)(?:\/[^\s<]*)?)/gi,function(m,p,u){return p+'<a class="go" target="_blank" rel="noopener noreferrer" href="'+(/^https?:/i.test(u)?u:'https://'+u)+'">'+u+'</a>'})}
 var TATTOO="Tattoo Designed";
-var FOLDERS=["My photos","The Book","My Mp3 List","My Social Networks","Tech","Notes","Journal","Elite","Tattoo Designed","My.F.Movies","Tv Series","The World Of intelligence","My logos"];
+var FOLDERS=["My photos","The Book","My Social Networks","Tech","Notes","Journal","Elite","Tattoo Designed","My.F.Movies","Tv Series","The World Of intelligence","My logos"];
 var SPARK='<svg class="spark" viewBox="0 0 24 24" fill="#fff"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>';
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -221,7 +223,7 @@ function head(n){return '<div class="top"><button class="back" id="back">← Ger
 function show(){home.style.display="none";view.className="view on";window.scrollTo(0,0)}
 function back(){$("back").onclick=goHome}
 
-var ICONS=['<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>','<path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zv14"/>','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>','<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>','<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>','<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/>','<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v8l-2-2-2 2V3"/>','<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>','<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>','<path d="M3 10h18v10H3zM3 10l-.8-4 17.5-3 .8 4zM7 5.2l3 3.3M13 4.2l3 3.3"/>','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 2l4 5 4-5"/>','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','<path d="M12 3l9 6-9 12L3 9zM3 9h18M8 9l4 12 4-12-4-6z"/>'];
+var ICONS=['<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>','<path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zv14"/>','<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>','<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>','<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/>','<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v8l-2-2-2 2V3"/>','<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>','<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>','<path d="M3 10h18v10H3zM3 10l-.8-4 17.5-3 .8 4zM7 5.2l3 3.3M13 4.2l3 3.3"/>','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 2l4 5 4-5"/>','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','<path d="M12 3l9 6-9 12L3 9zM3 9h18M8 9l4 12 4-12-4-6z"/>'];
 $("folders").innerHTML=FOLDERS.map(function(n,i){return '<button class="folder" data-i="'+i+'"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+'</svg><h3>'+esc(n)+'</h3></button>'}).join("");
 $("folders").onclick=function(e){var b=e.target.closest(".folder");if(!b)return;var n=FOLDERS[b.dataset.i];show();n==="Notes"?notesView(n):folderView(n)};
 
@@ -234,7 +236,7 @@ async function folderView(n){
   view.innerHTML=head(n)+(n==="My.F.Movies"?MOVIES_HERO:'')+(n===TATTOO?'<div class="inkhero" role="img" aria-label="INK"></div>':'')+adsFor("folder")+
    (admin?'<div class="add"><input id="it" placeholder="Başlıq (istəyə bağlı)" maxlength="120"><input id="ib" placeholder="Mətn (istəyə bağlı)" maxlength="1000"><input id="if" type="file" accept="image/*"><button class="btn" id="ad">Əlavə et</button></div>':'')+
    (im.length?'<div class="gal">'+im.map(function(x){return '<figure><img src="'+esc(safe(x.image_url))+'" alt="'+esc(x.title)+'" loading="lazy">'+(x.title?'<figcaption>'+esc(x.title)+'</figcaption>':'')+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</figure>'}).join("")+'</div>':'')+
-   (tx.length?'<ul class="items">'+tx.map(function(x){return '<li><div><b>'+esc(x.title)+'</b>'+(x.body?'<small>'+esc(x.body)+'</small>':'')+'</div>'+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</li>'}).join("")+'</ul>':'')+
+   (tx.length?'<ul class="items">'+tx.map(function(x){return '<li><div><b>'+linkify(x.title)+'</b>'+(x.body?'<small>'+linkify(x.body)+'</small>':'')+'</div>'+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</li>'}).join("")+'</ul>':'')+
    (rows.length?'':'<p class="empty">'+(admin?'Bu qovluq boşdur. Yuxarıdan ilk elementi əlavə et.':'Bu qovluqda hələ heç nə yoxdur.')+'</p>');
   back();
   if(admin){
