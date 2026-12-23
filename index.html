@@ -328,5 +328,52 @@ $("qx2").onclick=function(){$("qrm").classList.remove("on")};
 $("qrm").onclick=function(e){if(e.target===this)this.classList.remove("on")};
 refresh();loadAds();
 </script>
+<style>
+#seven{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:64px;height:64px;border-radius:50%;border:2px solid #f4eae7;background:radial-gradient(circle at 35% 30%,#ff4a50,#6e070d);padding:8px;animation:svp 2.4s infinite}
+@keyframes svp{0%{box-shadow:0 0 0 0 rgba(224,36,43,.7)}70%,100%{box-shadow:0 0 0 16px rgba(224,36,43,0)}}
+#sevenc{position:fixed;right:10px;left:10px;margin-left:auto;max-width:360px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:#14090a;border:1px solid #e0242b;border-radius:20px;display:none;flex-direction:column;max-height:65vh}
+#sevenc.on{display:flex}#sevenc b{padding:12px 16px;border-bottom:1px solid #3a1114}
+#sevenm{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:80px}
+#sevenm p{margin:0;padding:9px 12px;border-radius:14px;background:#2a1012;align-self:flex-start;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}#sevenm p.u{align-self:flex-end;background:#8a0d16}
+#sevenq{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+#sevenf{display:flex;gap:6px;padding:0 12px 12px}#sevenf input{font-size:16px}
+.foot2{padding-bottom:80px}
+</style>
+<button id="seven" aria-label="Seven bot"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 11V5"/><circle cx="24" cy="4" r="2" fill="#fff"/><rect x="7" y="11" width="34" height="30" rx="11"/><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="31" cy="22" r="3" fill="#fff"/><path d="M19 30h10l-6 8"/></svg></button>
+<div id="sevenc"><b>Seven</b><div id="sevenm" aria-live="polite"></div><div id="sevenq"></div><form id="sevenf"><input id="seveni" placeholder="Sualını yaz..." maxlength="200"><button class="btn" type="submit">➤</button></form></div>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)},box=g("sevenc"),log=g("sevenm");
+function say(t,u){var p=document.createElement("p");p.textContent=t;if(u)p.className="u";log.appendChild(p);log.scrollTop=log.scrollHeight}
+function norm(t){return t.toLocaleLowerCase("az").replace(/[əıöüşçğ]/g,function(c){return{"ə":"e","ı":"i","ö":"o","ü":"u","ş":"s","ç":"c","ğ":"g"}[c]})}
+function open(name){var b=[].filter.call(document.querySelectorAll(".folder"),function(f){return f.textContent.trim()===name})[0];if(b){box.classList.remove("on");b.click()}}
+async function pick(folder,kind){
+  if(!sb)return say("Baza hazırda qoşulu deyil.");
+  var r=await sb.from("items").select("title,body").eq("folder",folder);
+  if(r.error)return say("Siyahını yükləyə bilmədim, bir az sonra yenə yoxla.");
+  var a=(r.data||[]).filter(function(x){return x.title});
+  if(!a.length)return say("Hələ "+kind+" əlavə olunmayıb. Tezliklə olacaq!");
+  var x=a[Math.floor(Math.random()*a.length)];
+  say((kind==="film"?"Bu filmə bax: ":"Bu kitabı oxu: ")+x.title+(x.body?"\n"+x.body:""));
+}
+function qr(){say("Əlaqə üçün QR kodu açıram.");g("qrb").click()}
+function admin(){say("Saytın admini Şamxalov Seymurdur.")}
+function folders(){say("Hansı qovluğu açım? Adını yaz:\n"+[].map.call(document.querySelectorAll(".folder"),function(f){return f.textContent.trim()}).join("\n"))}
+function answer(t){
+  var n=norm(t),f=[].map.call(document.querySelectorAll(".folder"),function(e){return e.textContent.trim()}).filter(function(x){return n.indexOf(norm(x))>=0})[0];
+  if(f){say(f+" qovluğunu açıram.");return open(f)}
+  if(/admin|sahib|kimin|muellif|seymur/.test(n))return admin();
+  if(/film|kino/.test(n))return pick("My.F.Movies","film");
+  if(/kitab|oxu/.test(n))return pick("The Book","kitab");
+  if(/elaqe|qr|gr kod|yazmaq/.test(n))return qr();
+  if(/qovluq/.test(n))return folders();
+  if(/salam/.test(n))return say("Salam! Mən Seven. Nə ilə kömək edim?");
+  say("Bunu hələ bilmirəm. Aşağıdakı düymələrdən birini seç.");
+}
+[["Admin kimdir?",admin],["Film tövsiyə et",function(){pick("My.F.Movies","film")}],["Kitab məsləhət et",function(){pick("The Book","kitab")}],["Əlaqə (QR)",qr],["Qovluqlar",folders]].forEach(function(q){var b=document.createElement("button");b.className="pill";b.textContent=q[0];b.onclick=function(){say(q[0],true);q[1]()};g("sevenq").appendChild(b)});
+g("seven").onclick=function(){box.classList.toggle("on");if(!log.firstChild)say("Salam! Mən Seven, bu saytın köməkçisiyəm. Nə istəyirsən?")};
+g("sevenf").onsubmit=function(e){e.preventDefault();var t=g("seveni").value.trim();if(!t)return;g("seveni").value="";say(t,true);answer(t)};
+})();
+</script>
 </body>
 </html>
