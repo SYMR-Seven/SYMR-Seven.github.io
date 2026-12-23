@@ -102,6 +102,14 @@ input,select,textarea.f{background:#14090a;border:1px solid var(--line);border-r
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--wine);padding:10px 18px;border-radius:999px;z-index:60;display:none;max-width:90vw}
 .warn{background:#3a1114;border-radius:12px;padding:12px 14px;margin:0 0 24px;display:none}
 @media (prefers-reduced-motion:reduce){.hero img,.mysite span{animation:none}.folder{transition:none}}
+
+/* genis gorunus, kicik qovluqlar, simvollar */
+main,.view{max-width:1100px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 12px}
+.folder{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:112px;padding:12px}
+.folder .ico{align-self:flex-end;width:40px;height:40px;fill:none;stroke:#f4eae7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.folder h3{font-size:.95rem}
+@media (max-width:600px){main{padding-left:12px;padding-right:12px}.hero{height:44vh;min-height:280px}.mysite{margin-bottom:24px}.contact{padding:18px}}
 </style>
 </head>
 <body>
@@ -206,7 +214,8 @@ function head(n){return '<div class="top"><button class="back" id="back">← Ger
 function show(){home.style.display="none";view.className="view on";window.scrollTo(0,0)}
 function back(){$("back").onclick=goHome}
 
-$("folders").innerHTML=FOLDERS.map(function(n,i){return '<button class="folder" data-i="'+i+'"><h3>'+esc(n)+'</h3></button>'}).join("");
+var ICONS=['<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>','<path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zv14"/>','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>','<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>','<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>','<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/>','<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v8l-2-2-2 2V3"/>','<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>','<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>','<path d="M3 10h18v10H3zM3 10l-.8-4 17.5-3 .8 4zM7 5.2l3 3.3M13 4.2l3 3.3"/>','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 2l4 5 4-5"/>','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','<path d="M12 3l9 6-9 12L3 9zM3 9h18M8 9l4 12 4-12-4-6z"/>'];
+$("folders").innerHTML=FOLDERS.map(function(n,i){return '<button class="folder" data-i="'+i+'"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+'</svg><h3>'+esc(n)+'</h3></button>'}).join("");
 $("folders").onclick=function(e){var b=e.target.closest(".folder");if(!b)return;var n=FOLDERS[b.dataset.i];show();n==="Notes"?notesView(n):folderView(n)};
 
 async function folderView(n){
