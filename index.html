@@ -235,7 +235,7 @@ async function folderView(n){
   var tx=rows.filter(function(x){return !x.image_url}),im=rows.filter(function(x){return x.image_url});
   view.innerHTML=head(n)+(n==="My.F.Movies"?MOVIES_HERO:'')+(n===TATTOO?'<div class="inkhero" role="img" aria-label="INK"></div>':'')+adsFor("folder")+
    (admin?'<div class="add"><input id="it" placeholder="Başlıq (istəyə bağlı)" maxlength="120"><input id="ib" placeholder="Mətn (istəyə bağlı)" maxlength="1000"><input id="if" type="file" accept="image/*"><button class="btn" id="ad">Əlavə et</button></div>':'')+
-   (im.length?'<div class="gal">'+im.map(function(x){return '<figure><img src="'+esc(safe(x.image_url))+'" alt="'+esc(x.title)+'" loading="lazy">'+(x.title?'<figcaption>'+esc(x.title)+'</figcaption>':'')+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</figure>'}).join("")+'</div>':'')+
+   (im.length?'<div class="gal">'+im.map(function(x){var cap=[x.title,x.body].filter(Boolean).map(linkify).join('<br>'),m=cap.match(/href="([^"]+)"/),img='<img src="'+esc(safe(x.image_url))+'" alt="'+esc(x.title)+'" loading="lazy">';return '<figure>'+(m?'<a href="'+m[1]+'" target="_blank" rel="noopener noreferrer">'+img+'</a>':img)+(cap?'<figcaption>'+cap+'</figcaption>':'')+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</figure>'}).join("")+'</div>':'')+
    (tx.length?'<ul class="items">'+tx.map(function(x){return '<li><div><b>'+linkify(x.title)+'</b>'+(x.body?'<small>'+linkify(x.body)+'</small>':'')+'</div>'+(admin?'<button class="lnk" data-d="'+x.id+'">Sil</button>':'')+'</li>'}).join("")+'</ul>':'')+
    (rows.length?'':'<p class="empty">'+(admin?'Bu qovluq boşdur. Yuxarıdan ilk elementi əlavə et.':'Bu qovluqda hələ heç nə yoxdur.')+'</p>');
   back();
